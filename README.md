@@ -15,6 +15,7 @@ A responsive task management application built with **HTML5, CSS3, and vanilla J
 ## Features
 
 - **Task management:** Add, complete, and delete tasks dynamically.
+- **Grocery tracking:** Save grocery item names, stores, custom USD unit prices, quantities, and purchase status. Edit or remove records and see list and purchased totals.
 - **Progress tracking:** Display the number of completed tasks and total tasks.
 - **Persistent storage:** Preserve task data across browser refreshes using `localStorage`.
 - **Input validation:** Validate task descriptions and display helpful error messages.
@@ -41,6 +42,8 @@ TaskFlow separates application responsibilities into JavaScript modules:
 - `scripts/index.js` — Manages application state, event handlers, task operations, and UI updates.
 - `scripts/task.js` — Creates task elements and handles interactions through callbacks.
 - `scripts/storage.js` — Validates stored data, loads tasks, and saves changes.
+- `scripts/grocery.js` — Handles the grocery form, rendering, editing, and purchase status.
+- `scripts/grocery-storage.js` — Validates groceries, stores prices as integer cents, calculates totals, and persists records.
 
 CSS is organized using the BEM naming methodology, with stylesheets grouped by component.
 
@@ -61,9 +64,19 @@ The application requires no backend server or database installation.
 4. Click **Delete** to remove a task.
 5. Refresh the page to verify that changes remain saved.
 
+## Groceries
+
+Open **Groceries** in the section navigation. Enter an item (e.g. Cereal), a store,
+a price per item in US dollars, and the quantity. Save it, then edit it or mark it
+purchased at any time. Purchased entries remain saved. The same item may be saved
+at different stores and prices as separate records. The list total includes all
+saved entries; the purchased total includes only checked entries.
+
 ## Data Storage
 
 TaskFlow stores task data in the browser using `localStorage`.
+
+Groceries are stored separately from tasks in the `taskflow-groceries` key.
 
 Data is specific to each browser and website origin. Tasks are not synchronized across devices or user accounts.
 
@@ -71,11 +84,11 @@ Data is specific to each browser and website origin. Tasks are not synchronized 
 
 Manual functional and regression checks cover task creation, completion, deletion, validation, storage recovery, responsiveness, and keyboard interaction.
 
-Automated unit tests are planned for a future update.
+Run `npm test` for automated grocery tests covering price parsing, validation, totals, persistence, and storage failures. Automated coverage of the original task interface is still planned.
 
 ## Future Improvements
 
-- Automated unit and integration tests.
+- More automated tests for task management and browser interactions.
 - Task editing and filtering.
 - Task sorting and prioritization.
 - Optional backend integration for synchronized storage.
